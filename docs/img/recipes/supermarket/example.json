@@ -1,0 +1,25 @@
+{
+  "recipe": "supermarket",
+  "seed": 0,
+  "world_id": "supermarket-000000-45cb22b9",
+  "instruction": {
+    "en": "Please go to the frozen food shelf next to the produce shelf.",
+    "ja": "\u9752\u679c\u306e\u68da\u306e\u305d\u3070\u306e\u51b7\u51cd\u98df\u54c1\u306e\u68da\u307e\u3067\u884c\u3063\u3066\u304f\u3060\u3055\u3044\u3002"
+  },
+  "render_config": {
+    "width": 480,
+    "height": 360,
+    "front_fov_x_deg": 100.0,
+    "front_model": "pinhole",
+    "camera_height": 0.4,
+    "camera_forward": 0.1,
+    "third_back": 2.2,
+    "third_up": 1.6,
+    "third_pitch": 0.35,
+    "topdown_margin": 1.0,
+    "quality": "fast",
+    "ambient": null,
+    "sun_intensity": null
+  },
+  "map_resolution": 0.05
+}

@@ -1,0 +1,239 @@
+[workspace]
+name = "waymark-sim"
+channels = ["conda-forge"]
+# Skip any conda or PyPI release younger than 7 days when solving, so a compromised
+# or broken release has time to be caught upstream before it reaches pixi.lock. The
+# cutoff moves with the clock and needs no bumping; a lock that satisfied it once
+# keeps satisfying it. To take a fix sooner, exempt that release (see
+# docs/development/tasks.md#dependency-cooldown).
+exclude-newer = "7d"
+# 0.85 supports subdir in named platforms and the exclude-newer commands.
+# CI pins the same version.
+requires-pixi = ">=0.85.0"
+# osx-arm64 covers the default and vlm environments; the ros and omnivla features (and the
+# environments that include them) are restricted to linux-64 below.
+# linux-64-cuda is the CUDA 12 variant the omnivla feature targets (rich
+# platform form -- replaces the deprecated [system-requirements] table).
+platforms = [
+    "linux-64",
+    "osx-arm64",
+    { name = "linux-64-cuda", subdir = "linux-64", cuda = "12" },
+]
+
+# ---------------------------------------------------------------------------
+# Base: sim core dependencies, shared by every environment (including ros).
+# The sim core (waymark_sim.core/gen/maps/env/oracle) must only use APIs that
+# work under both numpy 1.x (default env) and numpy 2.x (ros env).
+# Python is pinned to 3.12 to match robostack-jazzy builds (np2py312).
+# ---------------------------------------------------------------------------
+[dependencies]
+python = "3.12.*"
+numpy = "*"
+scipy = "*"
+shapely = ">=2.0"
+networkx = ">=3"
+pyyaml = "*"
+scikit-image = "*"
+matplotlib-base = "*"
+pillow = "*"
+gymnasium = ">=1.0"
+
+[pypi-dependencies]
+waymark-sim = { path = ".", editable = true }
+
+# ---------------------------------------------------------------------------
+# render: pyrender + EGL offscreen rendering
+# pyrender 0.1.45 uses np.infty (removed in numpy 2); render/_gl.py shims it
+# back before importing pyrender, so numpy is left unpinned and the full env
+# (which needs robostack's numpy 2) stays solvable.
+# ---------------------------------------------------------------------------
+[feature.render.dependencies]
+trimesh = "*"
+py-opencv = "*" # fisheye postprocess remap
+mapbox_earcut = ">=1.0.3,<2"
+fast-simplification = ">=0.1.13,<0.2"
+
+# EGL/glvnd is Linux-only; macOS renders through Mesa's software OSMesa.
+[feature.render.target.linux-64.dependencies]
+libopengl = ">=1.7.0,<2"
+
+[feature.render.target.osx-arm64.dependencies]
+mesalib = "<25" # Mesa 25 dropped OSMesa; 24.x is the last release shipping libOSMesa
+
+[feature.render.pypi-dependencies]
+pyrender = "==0.1.45"
+
+# pyrender hard-pins PyOpenGL==3.1.0 (2014), which is broken on Python 3.12
+# (ctypes array handlers fail in glGenTextures). Override to a modern build.
+[feature.render.pypi-options]
+dependency-overrides = { pyopengl = "==3.1.6" }
+
+[feature.render.target.linux-64.activation.env]
+PYOPENGL_PLATFORM = "egl"
+
+[feature.render.target.osx-arm64.activation.env]
+PYOPENGL_PLATFORM = "osmesa"
+
+# ---------------------------------------------------------------------------
+# viz: browser visualization (viser API moves fast -> pinned via pixi.lock)
+# ---------------------------------------------------------------------------
+[feature.viz.pypi-dependencies]
+viser = "*"
+
+# ---------------------------------------------------------------------------
+# dev: format / lint / test
+# ---------------------------------------------------------------------------
+[feature.dev.dependencies]
+jsonschema = "*"
+ruff = "0.15.*"
+pytest = "*"
+mypy = "*"
+py-spy = ">=0.4.2,<0.5"
+
+# ---------------------------------------------------------------------------
+# docs: Zensical static site from the Markdown under docs/ (navigation and theme
+# in zensical.toml). Own environment without the default feature, so building
+# the docs never pulls the sim's numpy / shapely stack. zensical is pre-1.0.
+# ---------------------------------------------------------------------------
+[feature.docs.dependencies]
+zensical = "0.0.*"
+
+[feature.docs.tasks]
+docs-check-translations = { cmd = "python scripts/check_translations.py", clean-env = true }
+docs-serve = { cmd = "python scripts/docs_site.py --serve", clean-env = true }
+docs-build = { cmd = "python scripts/docs_site.py --strict", clean-env = true }
+
+# ---------------------------------------------------------------------------
+# omnivla: 7B OmniVLA (OpenVLA-OFT) inference. Own solve-group; includes the
+# render feature because the policy consumes front_rgb/goal_rgb. Only the
+# inference deps are installed -- third_party/OmniVLA's training extras
+# (tensorflow, dlimp, wandb, ...) are deliberately NOT; the policy loader
+# skips the prismatic package __init__s that would import them.
+# transformers MUST be the moojink OpenVLA-OFT fork (bidirectional attention
+# over action tokens for parallel decoding); rev pinned for reproducibility.
+# ---------------------------------------------------------------------------
+[feature.omnivla]
+platforms = ["linux-64-cuda"]
+
+[feature.omnivla.pypi-dependencies]
+# Keep a matched torch/torchvision pair. PyTorch 2.6 fixes CVE-2025-32434
+# and both the omnivla and full environments resolve with this pair.
+torch = "==2.6.0"
+torchvision = "==0.21.0"
+transformers = { git = "https://github.com/moojink/transformers-openvla-oft.git", rev = "bc339d9ad707454c0c115970db43c260067c61ab" }
+tokenizers = "==0.19.1"
+timm = "==0.9.10"
+accelerate = ">=0.25.0"
+huggingface-hub = "*"
+
+[feature.omnivla.tasks]
+omnivla-download = { cmd = "python scripts/download_omnivla.py", clean-env = true }
+omnivla-smoke = { cmd = "python scripts/omnivla_smoke.py", clean-env = true }
+omnivla-eval = { cmd = "python scripts/run_omnivla_eval.py", clean-env = true }
+test-omnivla = { cmd = "pytest -m omnivla", clean-env = true }
+sim-omnivla = { cmd = "python scripts/run_sim.py --policy omnivla", clean-env = true }
+capture-omnivla = { cmd = "python scripts/capture_demo.py --policy omnivla", clean-env = true }
+
+# ---------------------------------------------------------------------------
+# vlm: VLM navigation (a VLM names poses, A* and pure pursuit drive there). The
+# VLM runs behind an API, so all this adds is its client; the policy logic itself
+# imports it only when a client is built and is tested in the default env.
+# ---------------------------------------------------------------------------
+[feature.vlm.dependencies]
+openai = ">=1.40"
+
+[feature.vlm.tasks]
+sim-vlm = { cmd = "python scripts/run_sim.py --policy vlm", clean-env = true }
+capture-vlm = { cmd = "python scripts/capture_demo.py --policy vlm --vlm-backend openai", clean-env = true }
+
+# ---------------------------------------------------------------------------
+# ros: ROS 2 Jazzy via RoboStack. Never source a system ROS alongside this.
+# ---------------------------------------------------------------------------
+[feature.ros]
+channels = [{ channel = "https://prefix.dev/robostack-jazzy", priority = 1 }]
+platforms = ["linux-64"]
+
+[feature.ros.dependencies]
+ros-jazzy-ros-base = "*"
+ros-jazzy-navigation2 = "*"
+ros-jazzy-rviz2 = "*"
+
+# full: everything in one process -- viser + render + torch + ROS 2. Own
+# solve-group; numpy resolves to 2.x (robostack), which render/_gl.py's
+# pyrender shim and torch>=2.3 both support.
+[feature.full.tasks]
+# Nav2's controller_server drives via /cmd_vel (closed loop); pass
+# --policy nav2-plan for the lighter global-plan-only variant.
+sim-nav2 = { cmd = "python scripts/run_sim.py --policy nav2-closed", clean-env = true, env = { ROS_DOMAIN_ID = "42" } }
+# capture-nav2 launches its own Nav2 stack subprocess, so no separate `nav2` terminal is needed.
+capture-nav2 = { cmd = "python scripts/capture_demo.py --policy nav2-closed --stem demo_nav2", clean-env = true, env = { ROS_DOMAIN_ID = "42" } }
+
+[environments]
+default = { features = ["render", "viz", "dev"], solve-group = "sim" }
+ros = { features = ["ros", "dev"], solve-group = "ros" }
+omnivla = { features = ["render", "viz", "omnivla", "dev"], solve-group = "omnivla" }
+vlm = { features = ["render", "viz", "vlm", "dev"], solve-group = "vlm" }
+full = { features = ["render", "viz", "omnivla", "vlm", "ros", "full", "dev"], solve-group = "full" }
+docs = { features = ["docs"], no-default-feature = true }
+
+# ---------------------------------------------------------------------------
+# tasks
+# All tasks use clean-env to shield the pixi environments from a system ROS
+# sourced in the user's shell (~/.bashrc sources /opt/ros/humble/setup.bash,
+# which leaks PYTHONPATH / AMENT_PREFIX_PATH / LD_LIBRARY_PATH and breaks
+# both pytest plugin discovery and the robostack-jazzy env).
+# ---------------------------------------------------------------------------
+[tasks]
+# Host gh needs its authentication and PATH; these tasks do not use clean-env.
+actions-lock = "gh actions-lock"
+actions-lock-check = "gh actions-lock --verify"
+format = { cmd = "ruff format .", clean-env = true }
+format-check = { cmd = "ruff format --check .", clean-env = true }
+lint = { cmd = "ruff check .", clean-env = true }
+typecheck = { cmd = "mypy", clean-env = true }
+test = { cmd = "pytest -m 'not ros and not omnivla'", clean-env = true }
+test-ci = { cmd = "pytest -m 'not ros and not omnivla and not render'", clean-env = true }
+# A docs-only pull request (see docs-only-change) runs just the tests that read docs/.
+test-ci-docs = { cmd = "pytest -m 'docs and not ros and not omnivla and not render'", clean-env = true }
+# Exit 0 when every change against the given base ref is under docs/ or zensical.toml.
+# Not clean-env: it runs only the host's bash and git, which clean-env takes off PATH.
+docs-only-change = "bash scripts/docs_only_change.sh"
+test-render = { cmd = "pytest -m render", clean-env = true }
+check-hooks = { depends-on = ["format-check", "lint", "typecheck", "test"] }
+gen-maps = { cmd = "python scripts/gen_floormaps.py", clean-env = true }
+gen-world = { cmd = "python scripts/gen_world.py", clean-env = true }
+world-document-schema = { cmd = "python scripts/world_document_schema.py", clean-env = true }
+world-document = { cmd = "python scripts/world_document.py", clean-env = true }
+world-editor = { cmd = "python scripts/world_editor.py", clean-env = true }
+catalog = { cmd = "python scripts/catalog.py", clean-env = true }
+sim = { cmd = "python scripts/run_sim.py", clean-env = true }
+oracle-eval = { cmd = "python -s scripts/run_oracle_eval.py", clean-env = true }
+render-preview = { cmd = "python scripts/render_preview.py", clean-env = true }
+recipe-examples = { cmd = "python scripts/recipe_examples.py", clean-env = true }
+# Runs `python <script|-m module> <args>` on macOS' native GL instead of software
+# osmesa (see the docs' "macOS native GL"; needs a GUI session with an awake
+# display). The variable lives on the task because clean-env drops inherited ones.
+#   pixi run gl -- scripts/render_preview.py
+#   pixi run gl -- -m pytest -m render
+gl = { cmd = "python", clean-env = true, env = { WAYMARK_GL = "pyglet" } }
+fetch-assets = { cmd = "python scripts/fetch_assets.py", clean-env = true }
+fetch-textures = { cmd = "python scripts/fetch_textures.py", clean-env = true }
+fetch-all = { depends-on = ["fetch-assets", "fetch-textures"] }
+polyhaven-entry = { cmd = "python scripts/polyhaven_entry.py", clean-env = true }
+# demo clips for docs/README: 3D scene + robot mesh + path -> docs/img/demo_*.{gif,mp4}
+capture-astar = { cmd = "python scripts/capture_demo.py --policy astar", clean-env = true }
+
+[feature.ros.tasks]
+# ROS Jazzy's launch_testing pytest plugins are incompatible with pytest>=8;
+# disable all entry-point plugin autoloading in the ros test run.
+test-ros = { cmd = "pytest -m ros tests/ros", clean-env = true, env = { PYTEST_DISABLE_PLUGIN_AUTOLOAD = "1" } }
+# ROS_DOMAIN_ID=42 isolates waymark-sim DDS traffic from other ROS stacks
+# running on the same machine (e.g. another workspace's Nav2 on domain 0).
+bridge = { cmd = "python scripts/ros/run_bridge.py", clean-env = true, env = { ROS_DOMAIN_ID = "42" } }
+nav2 = { cmd = "ros2 launch scripts/ros/nav2_min.launch.py", clean-env = true, env = { ROS_DOMAIN_ID = "42" } }
+# rviz needs DISPLAY/XAUTHORITY (clean-env strips them), so instead of
+# clean-env we rebase the ROS env vars onto the pixi prefix, dropping any
+# system-ROS pollution from ~/.bashrc.
+rviz = { cmd = "sh -c 'export AMENT_PREFIX_PATH=$CONDA_PREFIX COLCON_PREFIX_PATH=$CONDA_PREFIX LD_LIBRARY_PATH=$CONDA_PREFIX/lib; unset PYTHONPATH CMAKE_PREFIX_PATH ROS_PACKAGE_PATH; exec rviz2 -d scripts/ros/waymark.rviz'", env = { ROS_DOMAIN_ID = "42" } }
+export-ros-map = { cmd = "python scripts/export_ros_map.py", clean-env = true }
+nav2-eval = { cmd = "python scripts/ros/nav2_eval.py", clean-env = true, env = { ROS_DOMAIN_ID = "42" } }

@@ -1,0 +1,78 @@
+[build-system]
+# PEP 639 `license` / `license-files` need hatchling 1.27+.
+requires = ["hatchling>=1.27"]
+build-backend = "hatchling.build"
+
+[project]
+name = "waymark-sim"
+version = "0.1.0"
+description = "Lightweight 2.5D simulator for Vision-Language Navigation research"
+requires-python = ">=3.11"
+license = "Apache-2.0"
+license-files = ["LICENSE", "NOTICE", "src/waymark_sim/render/shaders/LICENSE"]
+# Runtime dependencies are managed by pixi (conda-forge / robostack).
+dependencies = []
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/waymark_sim"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+src = ["src", "tests", "scripts"]
+extend-exclude = ["third_party"]
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "UP", "B", "NPY", "RUF"]
+
+[tool.mypy]
+python_version = "3.12"
+check_untyped_defs = true
+ignore_missing_imports = true
+warn_unused_ignores = true
+follow_imports = "skip"
+exclude = ["third_party"]
+# Scoped to the modules already clean under mypy; grow this list as more
+# modules are brought up to type-checked standard.
+files = [
+    "src/waymark_sim/gen/recipes/genres.py",
+    "src/waymark_sim/gen/recipes/hospital.py",
+    "src/waymark_sim/gen/recipes/mall.py",
+    "src/waymark_sim/gen/recipes/plaza.py",
+    "src/waymark_sim/gen/recipes/restaurant.py",
+    "src/waymark_sim/gen/recipes/supermarket.py",
+    "src/waymark_sim/gen/validate.py",
+    "src/waymark_sim/gen/world_document.py",
+    "src/waymark_sim/gen/document_footprint.py",
+    "src/waymark_sim/gen/world_document_edit.py",
+    "src/waymark_sim/render/facade.py",
+    "src/waymark_sim/render/fixtures.py",
+    "src/waymark_sim/render/mesh.py",
+    "src/waymark_sim/render/prims.py",
+    "src/waymark_sim/render/robot.py",
+    "src/waymark_sim/render/signs.py",
+    "src/waymark_sim/render/sky.py",
+    "src/waymark_sim/render/text.py",
+    "src/waymark_sim/policy/vlm_nav/",
+    "src/waymark_sim/viz/viser_app.py",
+    "src/waymark_sim/viz/world_editor.py",
+    "scripts/check_translations.py",
+    "scripts/docs_site.py",
+    "scripts/catalog.py",
+    "scripts/world_document_schema.py",
+    "scripts/download_omnivla.py",
+    "scripts/world_document.py",
+    "scripts/world_editor.py",
+]
+
+[tool.pytest.ini_options]
+addopts = "-q"
+testpaths = ["tests"]
+markers = [
+    "ros: requires ROS 2 environment (run with: pixi run -e ros test-ros)",
+    "render: requires offscreen GL (host EGL on linux-64; pixi bundles OSMesa on osx-arm64 only)",
+    "slow: long-running test (>30s)",
+    "omnivla: requires the omnivla env, a GPU, and a downloaded checkpoint",
+    "docs: checks documentation or documentation tooling on docs-only pull requests",
+    "assets: checks downloaded GLBs against their render and footprint contracts",
+]

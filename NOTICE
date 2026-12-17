@@ -1,0 +1,108 @@
+waymark-sim
+===========
+
+Copyright 2026 CyberAgent, Inc.
+
+This repository contains code derived from the projects listed below. Each
+entry names the files involved, the upstream source and the applicable
+license. Required copyright and permission notices appear here or in the
+referenced file.
+
+Dependencies that are downloaded rather than shipped in this repository (the
+OmniVLA submodule, the transformers fork, the OmniVLA checkpoint and the CC0
+mesh / texture assets) are listed in the "Third-party software and assets"
+section of README.md.
+
+
+1. pyrender shaders
+-------------------
+
+Files:    src/waymark_sim/render/shaders/*
+Source:   pyrender 0.1.45, pyrender/shaders/ (https://github.com/mmatl/pyrender)
+License:  MIT -- full text in src/waymark_sim/render/shaders/LICENSE
+          Copyright (c) 2019 Matthew Matl
+
+The shader files are a verbatim copy of pyrender 0.1.45's shaders, except
+for mesh.frag, which adds an ACES filmic tone-mapping curve before the gamma
+encode. tests/test_shaders.py checks that every other upstream shader stays
+byte-identical to upstream. LICENSE is pyrender's license file, taken from
+the pyrender 0.1.45 distribution.
+
+
+2. OmniVLA inference conventions
+--------------------------------
+
+Files:    src/waymark_sim/policy/omnivla_adapters.py (_MODALITY_TABLE and the
+          waypoint / goal-pose normalization conventions)
+          src/waymark_sim/policy/omnivla_policy.py (model loading, input
+          transform / collation and forward pass, ported from
+          run_omnivla.py's define_model, transform_datatype, collator_custom
+          and run_forward_pass)
+Source:   OmniVLA, inference/run_omnivla.py (https://github.com/NHirose/OmniVLA)
+License:  MIT
+
+  MIT License
+
+  Original Copyright (c) 2025 Moo Jin Kim, Chelsea Finn, Percy Liang.
+  Modifications Copyright (c) 2025 Noriaki Hirose, Catherine Glossop, Dhruv Shah, Sergey Levine
+
+  Permission is hereby granted, free of charge, to any person obtaining a copy
+  of this software and associated documentation files (the "Software"), to deal
+  in the Software without restriction, including without limitation the rights
+  to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+  copies of the Software, and to permit persons to whom the Software is
+  furnished to do so, subject to the following conditions:
+
+  The above copyright notice and this permission notice shall be included in all
+  copies or substantial portions of the Software.
+
+  THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+  IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+  FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+  AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+  LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+  OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+  SOFTWARE.
+
+
+3. VLM navigation
+-----------------
+
+Files:    src/waymark_sim/policy/vlm_nav/*.py
+Source:   mapless-vlm-nav, an internal CyberAgent AI Lab project
+License:  Apache-2.0
+
+Copyright 2026 CyberAgent, Inc.
+
+CyberAgent, Inc. holds the copyright in both mapless-vlm-nav and waymark-sim
+and releases this port under the Apache License 2.0. The navigation method,
+prompts and landmark arrival check were adapted from mapless-vlm-nav.
+
+
+4. Documentation source link
+----------------------------
+
+File:     overrides/partials/source.html
+Source:   Material for MkDocs, material/templates/partials/source.html
+          https://github.com/squidfunk/mkdocs-material/blob/master/material/templates/partials/source.html
+License:  MIT
+
+Copyright (c) 2016-2025 Martin Donath <martin.donath@squidfunk.com>
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to
+deal in the Software without restriction, including without limitation the
+rights to use, copy, modify, merge, publish, distribute, sublicense, and/or
+sell copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in
+all copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NON-INFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING
+FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS
+IN THE SOFTWARE.

@@ -1,0 +1,25 @@
+{
+  "recipe": "restaurant",
+  "seed": 1,
+  "world_id": "restaurant-000001-02c8957a",
+  "instruction": {
+    "en": "Go to the aisle-side table for four near the dining tables.",
+    "ja": "\u30c6\u30fc\u30d6\u30eb\u5e2d\u306e\u8fd1\u304f\u306e\u901a\u8def\u5074\u306e4\u4eba\u5e2d\u307e\u3067\u79fb\u52d5\u3057\u3066\u304f\u3060\u3055\u3044\u3002"
+  },
+  "render_config": {
+    "width": 480,
+    "height": 360,
+    "front_fov_x_deg": 100.0,
+    "front_model": "pinhole",
+    "camera_height": 0.4,
+    "camera_forward": 0.1,
+    "third_back": 2.2,
+    "third_up": 1.6,
+    "third_pitch": 0.35,
+    "topdown_margin": 1.0,
+    "quality": "fast",
+    "ambient": null,
+    "sun_intensity": null
+  },
+  "map_resolution": 0.05
+}

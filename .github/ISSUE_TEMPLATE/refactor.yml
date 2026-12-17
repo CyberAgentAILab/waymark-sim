@@ -1,0 +1,19 @@
+name: "Refactoring (structural improvement)"
+description: "Improve structure, readability or maintainability without changing external behavior"
+labels: ["refactor"]
+body:
+  - type: textarea
+    id: target
+    attributes:
+      label: Target and motivation (required)
+      description: "Which code, and why its current shape is a problem"
+    validations:
+      required: true
+
+  - type: textarea
+    id: invariants
+    attributes:
+      label: Behavior to preserve (required)
+      description: "External behavior / invariants that must not change, and how that is verified (existing tests, determinism checks, ...)"
+    validations:
+      required: true

@@ -1,0 +1,222 @@
+# Asset catalog: category vocabulary shared by generation, instructions,
+# floor maps, and rendering. Colors are linear RGB in [0, 1].
+categories:
+  wall:
+    texture: plaster
+    height: 3.0
+    color_rgb: [0.78, 0.76, 0.73]
+    names: {en: wall, ja: 壁}
+  barrier: # invisible collision-only entity (door openings etc.)
+    height: 2.0
+    color_rgb: [1.0, 0.0, 1.0]
+    names: {en: barrier, ja: バリア}
+  shelf:
+    texture: shelf
+    height: 1.8
+    color_rgb: [0.80, 0.78, 0.74]
+    names: {en: shelf, ja: 棚}
+  checkout:
+    texture: metal
+    height: 1.1
+    color_rgb: [0.70, 0.72, 0.76]
+    names: {en: checkout counter, ja: レジ}
+  fridge_case:
+    texture: panel
+    height: 2.0
+    color_rgb: [0.85, 0.88, 0.90]
+    names: {en: fridge, ja: 冷蔵ケース}
+    landmark: true
+  vending_machine:
+    texture: panel
+    height: 1.83
+    names: {en: vending machine, ja: 自販機}
+    landmark: true
+    color_choices:
+      - {key: red, rgb: [0.82, 0.12, 0.12], names: {en: red, ja: 赤い}}
+      - {key: blue, rgb: [0.15, 0.35, 0.80], names: {en: blue, ja: 青い}}
+      - {key: green, rgb: [0.10, 0.55, 0.25], names: {en: green, ja: 緑の}}
+      - {key: white, rgb: [0.92, 0.92, 0.90], names: {en: white, ja: 白い}}
+  atm:
+    texture: metal
+    height: 1.6
+    color_rgb: [0.35, 0.38, 0.42]
+    names: {en: ATM, ja: ATM}
+    landmark: true
+  service_counter:
+    texture: wood
+    height: 1.1
+    color_rgb: [0.62, 0.50, 0.38]
+    names: {en: service counter, ja: サービスカウンター}
+    landmark: true
+  cart_area:
+    texture: metal
+    height: 1.0
+    color_rgb: [0.55, 0.58, 0.62]
+    names: {en: cart area, ja: カート置き場}
+    landmark: true
+  promo_bin:
+    texture: fabric
+    height: 0.9
+    names: {en: promo bin, ja: 特売ワゴン}
+    landmark: true
+    color_choices:
+      - {key: yellow, rgb: [0.92, 0.80, 0.15], names: {en: yellow, ja: 黄色い}}
+      - {key: orange, rgb: [0.90, 0.50, 0.12], names: {en: orange, ja: オレンジの}}
+      - {key: purple, rgb: [0.55, 0.30, 0.65], names: {en: purple, ja: 紫の}}
+  plant:
+    texture: foliage
+    height: 1.5
+    color_rgb: [0.20, 0.45, 0.22]
+    names: {en: potted plant, ja: 観葉植物}
+    landmark: true
+  # ---- mall ----
+  store:
+    texture: facade
+    height: 4.0
+    color_rgb: [0.82, 0.79, 0.74]
+    names: {en: store, ja: 店舗}
+    landmark: true
+  pillar:
+    texture: stone
+    height: 4.5
+    color_rgb: [0.72, 0.70, 0.67]
+    names: {en: pillar, ja: 柱}
+  bench:
+    texture: wood
+    height: 0.45
+    color_rgb: [0.48, 0.36, 0.26]
+    names: {en: bench, ja: ベンチ}
+    landmark: true
+  waiting_bench:
+    texture: panel
+    height: 0.8
+    color_rgb: [0.36, 0.48, 0.58]
+    names: {en: waiting bench, ja: 待合ベンチ}
+    landmark: true
+  planter:
+    texture: foliage
+    height: 0.9
+    color_rgb: [0.25, 0.50, 0.28]
+    names: {en: planter, ja: 植栽}
+  info_board:
+    texture: panel
+    height: 2.2
+    color_rgb: [0.25, 0.28, 0.33]
+    names: {en: information board, ja: 案内板}
+    landmark: true
+  kiosk:
+    texture: panel
+    height: 2.4
+    names: {en: kiosk, ja: キオスク}
+    landmark: true
+    color_choices:
+      - {key: red, rgb: [0.80, 0.20, 0.18], names: {en: red, ja: 赤い}}
+      - {key: green, rgb: [0.15, 0.50, 0.30], names: {en: green, ja: 緑の}}
+      - {key: blue, rgb: [0.18, 0.35, 0.72], names: {en: blue, ja: 青い}}
+  # ---- plaza ----
+  building:
+    texture: facade
+    height: 9.0
+    color_rgb: [0.78, 0.74, 0.68]
+    names: {en: building, ja: 建物}
+  fountain:
+    texture: stone
+    height: 1.2
+    color_rgb: [0.55, 0.70, 0.80]
+    names: {en: fountain, ja: 噴水}
+    landmark: true
+  statue:
+    texture: stone
+    height: 3.0
+    color_rgb: [0.50, 0.52, 0.55]
+    names: {en: statue, ja: 銅像}
+    landmark: true
+  flower_bed:
+    texture: foliage
+    height: 0.4
+    names: {en: flower bed, ja: 花壇}
+    landmark: true
+    color_choices:
+      - {key: red, rgb: [0.80, 0.25, 0.30], names: {en: red, ja: 赤い}}
+      - {key: yellow, rgb: [0.88, 0.78, 0.25], names: {en: yellow, ja: 黄色い}}
+      - {key: purple, rgb: [0.58, 0.35, 0.68], names: {en: purple, ja: 紫の}}
+      - {key: white, rgb: [0.90, 0.90, 0.86], names: {en: white, ja: 白い}}
+  tree:
+    texture: foliage
+    height: 5.0
+    color_rgb: [0.30, 0.42, 0.24]
+    names: {en: tree, ja: 街路樹}
+  street_lamp:
+    texture: metal
+    height: 4.0
+    color_rgb: [0.30, 0.32, 0.35]
+    names: {en: street lamp, ja: 街灯}
+  path:
+    texture: pavement
+    height: 0.02
+    color_rgb: [0.80, 0.78, 0.74]
+    names: {en: path, ja: 舗装パス}
+  # ---- restaurant ----
+  # Both are furniture *clusters*, not single objects: the footprint is the
+  # table plus the chairs tucked around it, so the chairs are honestly
+  # collidable and the fixture builder draws them inside it. `height` is the
+  # tallest part -- the chair back -- not the table top.
+  dining_table:
+    texture: wood
+    height: 0.92
+    color_rgb: [0.55, 0.42, 0.30]
+    names: {en: dining table, ja: テーブル席}
+    landmark: true
+  # A door leaf standing PROUD of the block it is set in. Geometry recessed
+  # inside a solid prism is never seen (see render/facade.py), so the reveal is
+  # a real protrusion rather than a notional opening. `height` is the architrave
+  # head; `door` is deliberately absent from lighting.STRUCTURE_CATEGORIES, so a
+  # door never moves the ceiling plane.
+  door:
+    texture: panel
+    height: 2.20
+    color_rgb: [0.34, 0.26, 0.20]
+    names: {en: door, ja: ドア}
+    landmark: true
+  # Counter seating is the same idea a third time: the run plus its stools.
+  counter_seating:
+    texture: wood
+    height: 1.15
+    color_rgb: [0.46, 0.33, 0.24]
+    names: {en: counter seat, ja: カウンター席}
+    landmark: true
+  # Kitchen equipment. `height` is the top of the tallest part -- the extractor
+  # hood for a range, the overshelf for a dish station -- because a fixture may
+  # not draw above its entity height, and the hood is the thing that makes a
+  # cook line read as one.
+  range_line:
+    texture: metal
+    height: 2.10
+    color_rgb: [0.70, 0.72, 0.75]
+    names: {en: cooking range, ja: コンロ}
+    landmark: true
+  dish_station:
+    texture: metal
+    height: 1.60
+    color_rgb: [0.68, 0.70, 0.73]
+    names: {en: dishwashing station, ja: 食器洗い場}
+    landmark: true
+  # Floor clutter. Real entities, not render-time dressing: these stand in open
+  # floor where the robot can hit them, so the camera and the LiDAR have to
+  # agree about them. `landmark: false` keeps them out of the instruction
+  # vocabulary and the goal pool -- they are obstacles, not destinations.
+  trash_bin:
+    texture: metal
+    height: 0.9
+    color_rgb: [0.34, 0.36, 0.38]
+    names: {en: bin, ja: ゴミ箱}
+  hydrant:
+    texture: metal
+    height: 0.75
+    color_rgb: [0.62, 0.16, 0.14]
+    names: {en: fire hydrant, ja: 消火栓}
+  wet_floor_sign:
+    texture: panel
+    height: 0.65
+    color_rgb: [0.86, 0.72, 0.16]
+    names: {en: wet floor sign, ja: 清掃中の看板}

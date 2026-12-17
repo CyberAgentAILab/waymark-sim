@@ -1,0 +1,19 @@
+name: "Documentation"
+description: "Add or fix README / docs / comments"
+labels: ["documentation"]
+body:
+  - type: textarea
+    id: target
+    attributes:
+      label: Target (required)
+      description: "Which document / section, and what is wrong or missing"
+    validations:
+      required: true
+
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed change (required)
+      description: "What the text should say instead, or what should be added"
+    validations:
+      required: true

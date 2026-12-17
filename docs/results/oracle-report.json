@@ -1,0 +1,78 @@
+{
+  "commit": "9881b8db2fcdd731904a9a3cecd961006beac116",
+  "source_dirty": false,
+  "seeds": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19
+  ],
+  "lock_sha256": "d682a0853593b3ed0b7d868fd6114b3dfbe0b58b62eae6b2a3e883414890d061",
+  "versions": {
+    "python": "3.12.13",
+    "numpy": "1.26.4",
+    "scipy": "1.17.1",
+    "shapely": "2.1.2",
+    "gymnasium": "1.3.0"
+  },
+  "platform": "Linux-6.18.58.1-microsoft-standard-WSL2-x86_64-with-glibc2.39",
+  "evaluated_at": "2026-12-09T00:39:53+00:00",
+  "recipes": {
+    "hospital": {
+      "n": 20,
+      "success_rate": 1.0,
+      "mean_spl": 1.0,
+      "mean_steps": 91.05,
+      "total_collisions": 0,
+      "failed_seeds": []
+    },
+    "mall": {
+      "n": 20,
+      "success_rate": 1.0,
+      "mean_spl": 1.0,
+      "mean_steps": 194.2,
+      "total_collisions": 0,
+      "failed_seeds": []
+    },
+    "plaza": {
+      "n": 20,
+      "success_rate": 1.0,
+      "mean_spl": 0.9959718628201178,
+      "mean_steps": 244.35,
+      "total_collisions": 0,
+      "failed_seeds": []
+    },
+    "restaurant": {
+      "n": 20,
+      "success_rate": 1.0,
+      "mean_spl": 1.0,
+      "mean_steps": 100.0,
+      "total_collisions": 0,
+      "failed_seeds": []
+    },
+    "supermarket": {
+      "n": 20,
+      "success_rate": 1.0,
+      "mean_spl": 1.0,
+      "mean_steps": 81.05,
+      "total_collisions": 0,
+      "failed_seeds": []
+    }
+  }
+}

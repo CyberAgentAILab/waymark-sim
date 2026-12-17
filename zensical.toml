@@ -1,0 +1,113 @@
+# Project documentation site, built from the Markdown under docs/.
+# Preview locally with `pixi run docs-serve`; build with `pixi run docs-build`.
+[project]
+site_name = "waymark-sim"
+site_description = "A lightweight 2.5D simulator for Vision-Language Navigation research"
+repo_url = "https://github.com/CyberAgentAILab/waymark-sim"
+repo_name = "CyberAgentAILab/waymark-sim"
+edit_uri = "edit/main/docs/"
+docs_dir = "docs"
+site_dir = "site"
+extra_css = ["stylesheets/extra.css"]
+nav = [
+  { "Home" = "index.md" },
+  { "Get started" = [
+    { "Quick start" = "quick-start.md" },
+    { "Setup & environments" = "getting-started.md" },
+    { "Concepts" = "concepts.md" },
+    { "Recipe examples" = "recipes.md" },
+  ] },
+  { "Guides" = [
+    { "User guide" = "user-guide.md" },
+    { "Interactive play" = "interactive-play.md" },
+    { "Recording & sharing" = "recording.md" },
+    { "World interview" = "world-interview.md" },
+    { "Policies" = "policies.md" },
+  ] },
+  { "Reference" = [
+    { "Env API" = "env-api.md" },
+    { "Configuration" = "configuration.md" },
+    { "World documents" = "world-document.md" },
+    { "Rendering" = "rendering.md" },
+  ] },
+  { "Research" = [
+    { "Evaluation results" = "results.md" },
+    { "Examples and research" = "showcase.md" },
+  ] },
+  { "Citation" = "citing.md" },
+  { "Development" = [
+    { "Contributing" = "development/contributing.md" },
+    { "Architecture" = "architecture.md" },
+    { "Adding a recipe" = "development/adding-a-recipe.md" },
+    { "Tasks & quality" = "development/tasks.md" },
+  ] },
+]
+
+[project.theme]
+custom_dir = "overrides"
+language = "en"
+features = [
+  "content.code.copy",
+  "content.action.edit",
+  "navigation.footer",
+  "navigation.tabs",
+  "navigation.top",
+  "navigation.tracking",
+  "search.highlight",
+  "toc.follow",
+]
+
+[[project.theme.palette]]
+media = "(prefers-color-scheme)"
+primary = "custom"
+accent = "custom"
+toggle.icon = "lucide/sun-moon"
+toggle.name = "Switch to light mode"
+
+[[project.theme.palette]]
+media = "(prefers-color-scheme: light)"
+scheme = "default"
+primary = "custom"
+accent = "custom"
+toggle.icon = "lucide/sun"
+toggle.name = "Switch to dark mode"
+
+[[project.theme.palette]]
+media = "(prefers-color-scheme: dark)"
+scheme = "slate"
+primary = "custom"
+accent = "custom"
+toggle.icon = "lucide/moon"
+toggle.name = "Switch to system preference"
+
+[project.markdown_extensions]
+admonition = {}
+attr_list = {}
+md_in_html = {}
+toc.permalink = true
+pymdownx.details = {}
+pymdownx.emoji.emoji_generator = "zensical.extensions.emoji.to_svg"
+pymdownx.emoji.emoji_index = "zensical.extensions.emoji.twemoji"
+pymdownx.highlight.anchor_linenums = true
+pymdownx.inlinehilite = {}
+pymdownx.keys = {}
+pymdownx.tabbed.alternate_style = true
+# Snippets resolve from the repository root, so a docs page can include a root file
+# such as CONTRIBUTING.md (docs/development/contributing.md).
+pymdownx.snippets.base_path = ["."]
+pymdownx.snippets.check_paths = true
+
+[[project.markdown_extensions.pymdownx.superfences.custom_fences]]
+name = "mermaid"
+class = "mermaid"
+format = "pymdownx.superfences.fence_code_format"
+
+[[project.extra.alternate]]
+name = "English"
+link = "/"
+lang = "en"
+
+[[project.extra.alternate]]
+name = "日本語"
+link = "/ja/"
+lang = "ja"

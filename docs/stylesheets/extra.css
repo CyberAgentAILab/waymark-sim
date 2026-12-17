@@ -1,0 +1,51 @@
+/* The project's accent colour, carried over from the previous hand-written HTML docs. */
+:root,
+[data-md-color-primary="custom"],
+[data-md-color-scheme="slate"] {
+  --md-primary-fg-color: #2563eb;
+  --md-primary-fg-color--light: #6ea8fe;
+  --md-primary-fg-color--dark: #1d4ed8;
+  --md-accent-fg-color: #2563eb;
+}
+
+/* Dark mode uses the lighter accent, so header text switches to dark for contrast. */
+[data-md-color-scheme="slate"][data-md-color-primary="custom"] {
+  --md-primary-fg-color: #6ea8fe;
+  --md-primary-fg-color--dark: #2563eb;
+  --md-primary-bg-color: #0f1216;
+  --md-primary-bg-color--light: rgba(15, 18, 22, 0.7);
+  --md-accent-fg-color: #6ea8fe;
+  --md-typeset-a-color: #6ea8fe;
+}
+
+/* Keep every navigation tab visible when their combined width exceeds the grid. */
+.md-tabs__list {
+  flex-wrap: wrap;
+}
+
+/* Home has no section navigation; retain the drawer on smaller screens. */
+@media screen and (min-width: 76.25em) {
+  body:has(.md-tabs__list > .md-tabs__item--active:first-child)
+    .md-sidebar--primary {
+    display: none;
+  }
+}
+
+.md-typeset figure img,
+.md-typeset figure video {
+  border: 1px solid var(--md-default-fg-color--lightest);
+  border-radius: 10px;
+  max-width: 100%;
+  height: auto;
+}
+
+/* The policy demos side by side, as in the old page. */
+.md-typeset .demo-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 16px;
+}
+
+.md-typeset .demo-grid figure {
+  margin: 0;
+}

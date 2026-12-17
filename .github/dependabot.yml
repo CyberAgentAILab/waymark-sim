@@ -1,0 +1,15 @@
+version: 2
+updates:
+  # Dependabot updates workflow version tags and their actions.lock entries.
+  # pixi dependencies are locked separately in pixi.lock.
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+    # Wait a week after a release before proposing it, so a compromised or broken
+    # release has time to be caught upstream. Security updates are not delayed.
+    cooldown:
+      default-days: 7
+    groups:
+      actions: # one pull request (and one CI run) for all action bumps
+        patterns: ["*"]

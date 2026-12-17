@@ -1,0 +1,37 @@
+name: "Bug report"
+description: "Report a defect with reproduction steps, expected and actual behavior"
+labels: ["bug"]
+body:
+  - type: textarea
+    id: repro
+    attributes:
+      label: Reproduction steps (required)
+      description: "Exact commands / code to reproduce, including recipe and seed where relevant"
+      placeholder: |
+        1. pixi run sim -- --recipe mall --seed 3
+        2. ...
+    validations:
+      required: true
+
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected behavior (required)
+    validations:
+      required: true
+
+  - type: textarea
+    id: actual
+    attributes:
+      label: Actual behavior (required)
+      description: "What happens instead — include error output or screenshots"
+    validations:
+      required: true
+
+  - type: textarea
+    id: environment
+    attributes:
+      label: Environment (optional)
+      description: "OS, pixi environment (default / ros / omnivla / full), GPU / GL backend"
+    validations:
+      required: false

@@ -1,0 +1,369 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Waymark world document",
+  "description": "Layout syntax only; load through generate_from_document for validation.",
+  "type": "object",
+  "properties": {
+    "bounds": {
+      "type": "array",
+      "items": {
+        "type": "number"
+      },
+      "minItems": 4,
+      "maxItems": 4
+    },
+    "spawn": {
+      "type": "array",
+      "items": {
+        "type": "number"
+      },
+      "minItems": 3,
+      "maxItems": 3
+    },
+    "robot_radius": {
+      "type": "number"
+    },
+    "entities": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/entity"
+      }
+    },
+    "regions": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/region"
+      }
+    },
+    "map_resolution": {},
+    "lang": {},
+    "outdoor": {},
+    "lidar_range_max": {},
+    "instruction_target": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "bounds",
+    "entities",
+    "robot_radius",
+    "spawn"
+  ],
+  "additionalProperties": false,
+  "$defs": {
+    "names": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "string"
+      }
+    },
+    "flags": {
+      "type": "object",
+      "properties": {
+        "collidable": {
+          "type": "boolean"
+        },
+        "lidar_visible": {
+          "type": "boolean"
+        },
+        "camera_visible": {
+          "type": "boolean"
+        },
+        "floorplan_visible": {
+          "type": "boolean"
+        }
+      },
+      "required": [],
+      "additionalProperties": false
+    },
+    "entity": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "category": {
+          "type": "string",
+          "enum": [
+            "wall",
+            "barrier",
+            "shelf",
+            "checkout",
+            "fridge_case",
+            "vending_machine",
+            "atm",
+            "service_counter",
+            "cart_area",
+            "promo_bin",
+            "plant",
+            "store",
+            "pillar",
+            "bench",
+            "waiting_bench",
+            "planter",
+            "info_board",
+            "kiosk",
+            "building",
+            "fountain",
+            "statue",
+            "flower_bed",
+            "tree",
+            "street_lamp",
+            "path",
+            "dining_table",
+            "door",
+            "counter_seating",
+            "range_line",
+            "dish_station",
+            "trash_bin",
+            "hydrant",
+            "wet_floor_sign"
+          ],
+          "oneOf": [
+            {
+              "const": "wall",
+              "description": "names={'en': 'wall', 'ja': '壁'}; height=3.0; landmark=False"
+            },
+            {
+              "const": "barrier",
+              "description": "names={'en': 'barrier', 'ja': 'バリア'}; height=2.0; landmark=False"
+            },
+            {
+              "const": "shelf",
+              "description": "names={'en': 'shelf', 'ja': '棚'}; height=1.8; landmark=False"
+            },
+            {
+              "const": "checkout",
+              "description": "names={'en': 'checkout counter', 'ja': 'レジ'}; height=1.1; landmark=False"
+            },
+            {
+              "const": "fridge_case",
+              "description": "names={'en': 'fridge', 'ja': '冷蔵ケース'}; height=2.0; landmark=True"
+            },
+            {
+              "const": "vending_machine",
+              "description": "names={'en': 'vending machine', 'ja': '自販機'}; height=1.83; landmark=True"
+            },
+            {
+              "const": "atm",
+              "description": "names={'en': 'ATM', 'ja': 'ATM'}; height=1.6; landmark=True"
+            },
+            {
+              "const": "service_counter",
+              "description": "names={'en': 'service counter', 'ja': 'サービスカウンター'}; height=1.1; landmark=True"
+            },
+            {
+              "const": "cart_area",
+              "description": "names={'en': 'cart area', 'ja': 'カート置き場'}; height=1.0; landmark=True"
+            },
+            {
+              "const": "promo_bin",
+              "description": "names={'en': 'promo bin', 'ja': '特売ワゴン'}; height=0.9; landmark=True"
+            },
+            {
+              "const": "plant",
+              "description": "names={'en': 'potted plant', 'ja': '観葉植物'}; height=1.5; landmark=True"
+            },
+            {
+              "const": "store",
+              "description": "names={'en': 'store', 'ja': '店舗'}; height=4.0; landmark=True"
+            },
+            {
+              "const": "pillar",
+              "description": "names={'en': 'pillar', 'ja': '柱'}; height=4.5; landmark=False"
+            },
+            {
+              "const": "bench",
+              "description": "names={'en': 'bench', 'ja': 'ベンチ'}; height=0.45; landmark=True"
+            },
+            {
+              "const": "waiting_bench",
+              "description": "names={'en': 'waiting bench', 'ja': '待合ベンチ'}; height=0.8; landmark=True"
+            },
+            {
+              "const": "planter",
+              "description": "names={'en': 'planter', 'ja': '植栽'}; height=0.9; landmark=False"
+            },
+            {
+              "const": "info_board",
+              "description": "names={'en': 'information board', 'ja': '案内板'}; height=2.2; landmark=True"
+            },
+            {
+              "const": "kiosk",
+              "description": "names={'en': 'kiosk', 'ja': 'キオスク'}; height=2.4; landmark=True"
+            },
+            {
+              "const": "building",
+              "description": "names={'en': 'building', 'ja': '建物'}; height=9.0; landmark=False"
+            },
+            {
+              "const": "fountain",
+              "description": "names={'en': 'fountain', 'ja': '噴水'}; height=1.2; landmark=True"
+            },
+            {
+              "const": "statue",
+              "description": "names={'en': 'statue', 'ja': '銅像'}; height=3.0; landmark=True"
+            },
+            {
+              "const": "flower_bed",
+              "description": "names={'en': 'flower bed', 'ja': '花壇'}; height=0.4; landmark=True"
+            },
+            {
+              "const": "tree",
+              "description": "names={'en': 'tree', 'ja': '街路樹'}; height=5.0; landmark=False"
+            },
+            {
+              "const": "street_lamp",
+              "description": "names={'en': 'street lamp', 'ja': '街灯'}; height=4.0; landmark=False"
+            },
+            {
+              "const": "path",
+              "description": "names={'en': 'path', 'ja': '舗装パス'}; height=0.02; landmark=False"
+            },
+            {
+              "const": "dining_table",
+              "description": "names={'en': 'dining table', 'ja': 'テーブル席'}; height=0.92; landmark=True"
+            },
+            {
+              "const": "door",
+              "description": "names={'en': 'door', 'ja': 'ドア'}; height=2.2; landmark=True"
+            },
+            {
+              "const": "counter_seating",
+              "description": "names={'en': 'counter seat', 'ja': 'カウンター席'}; height=1.15; landmark=True"
+            },
+            {
+              "const": "range_line",
+              "description": "names={'en': 'cooking range', 'ja': 'コンロ'}; height=2.1; landmark=True"
+            },
+            {
+              "const": "dish_station",
+              "description": "names={'en': 'dishwashing station', 'ja': '食器洗い場'}; height=1.6; landmark=True"
+            },
+            {
+              "const": "trash_bin",
+              "description": "names={'en': 'bin', 'ja': 'ゴミ箱'}; height=0.9; landmark=False"
+            },
+            {
+              "const": "hydrant",
+              "description": "names={'en': 'fire hydrant', 'ja': '消火栓'}; height=0.75; landmark=False"
+            },
+            {
+              "const": "wet_floor_sign",
+              "description": "names={'en': 'wet floor sign', 'ja': '清掃中の看板'}; height=0.65; landmark=False"
+            }
+          ]
+        },
+        "at": {
+          "type": "array",
+          "items": {
+            "type": "number"
+          },
+          "minItems": 3,
+          "maxItems": 3
+        },
+        "size": {
+          "type": "array",
+          "items": {
+            "type": "number"
+          },
+          "minItems": 2,
+          "maxItems": 2
+        },
+        "footprint": {
+          "type": "array",
+          "items": {
+            "type": "array",
+            "items": {
+              "type": "number"
+            },
+            "minItems": 2,
+            "maxItems": 2
+          },
+          "minItems": 3
+        },
+        "height": {
+          "type": "number"
+        },
+        "color_rgb": {
+          "anyOf": [
+            {
+              "type": "array",
+              "items": {
+                "type": "number"
+              },
+              "minItems": 3,
+              "maxItems": 3
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "texture": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "names": {
+          "$ref": "#/$defs/names"
+        },
+        "semantics": {
+          "type": "object"
+        },
+        "landmark": {
+          "type": "boolean"
+        },
+        "flags": {
+          "$ref": "#/$defs/flags"
+        }
+      },
+      "required": [
+        "at",
+        "category",
+        "id"
+      ],
+      "additionalProperties": false,
+      "oneOf": [
+        {
+          "required": [
+            "size"
+          ]
+        },
+        {
+          "required": [
+            "footprint"
+          ]
+        }
+      ]
+    },
+    "region": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "names": {
+          "$ref": "#/$defs/names"
+        },
+        "polygon": {
+          "type": "array",
+          "items": {
+            "type": "array",
+            "items": {
+              "type": "number"
+            },
+            "minItems": 2,
+            "maxItems": 2
+          }
+        }
+      },
+      "required": [
+        "id",
+        "polygon"
+      ],
+      "additionalProperties": false
+    }
+  }
+}
