@@ -36,7 +36,7 @@ jobs:
           cache-write: ${{ github.ref == 'refs/heads/main' }}
       - run: pixi run -e docs docs-check-translations
       - run: pixi run -e docs docs-build
-      - uses: actions/upload-pages-artifact@v5.0.0
+      - uses: actions/upload-pages-artifact@v5.0.1
         with:
           path: site
 
